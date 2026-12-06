@@ -1,0 +1,27 @@
+[Unit]
+Description=Anonymous keystroke tick daemon for Little Writer (Wayland)
+Requires=lw-keytickd.socket
+After=lw-keytickd.socket systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/lw-keytickd
+DynamicUser=yes
+SupplementaryGroups=input
+Restart=on-failure
+RestartSec=2
+
+# Sandbox hardening: no network, no /home access, read-only filesystem
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

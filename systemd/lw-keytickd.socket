@@ -1,0 +1,10 @@
+[Unit]
+Description=Socket for Little Writer anonymous keystroke tick daemon
+
+[Socket]
+ListenStream=/run/lw-keytick/tick.sock
+DirectoryMode=0755
+SocketMode=0666
+
+[Install]
+WantedBy=sockets.target

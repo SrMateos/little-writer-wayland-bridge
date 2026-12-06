@@ -1,0 +1,13 @@
+[Unit]
+Description=Little Writer XWayland keystroke bridge (always-on optional mode)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/lw-bridge
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
